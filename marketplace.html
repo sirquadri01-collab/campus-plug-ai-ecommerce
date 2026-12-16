@@ -1,10 +1,12 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Campus Plug | Marketplace</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -16,47 +18,295 @@
   --white:#FFFFFF;
   --muted:#71817A;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,sans-serif;background:var(--mist);color:#263C35}
-h1,h2,h3,.logo{font-family:"Plus Jakarta Sans",sans-serif}
-nav{display:flex;justify-content:space-between;align-items:center;padding:19px 7%;background:white;border-bottom:1px solid #e5eee9}
-.logo{font-size:23px;font-weight:800;color:var(--forest);text-decoration:none}
-.logo span{color:var(--emerald)}
-nav a.back{color:var(--forest);text-decoration:none;font-weight:600;font-size:14px}
-.hero{padding:60px 7% 45px;background:linear-gradient(120deg,var(--forest),var(--emerald));color:white}
-.hero h1{font-size:clamp(32px,5vw,50px)}
-.hero p{color:#d8eee4;margin-top:12px}
-.search{display:flex;gap:10px;max-width:720px;margin-top:25px}
-.search input{flex:1;min-width:0;padding:16px;border:0;border-radius:10px;font-size:15px}
-.search button{padding:0 25px;border:0;border-radius:10px;background:var(--lime);color:var(--forest);font-weight:700;cursor:pointer}
-.container{padding:40px 7%}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.topline h2{color:var(--forest)}
-.count{font-size:13px;color:var(--muted)}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-.category{padding:11px 18px;border:1px solid #dce9e2;background:white;border-radius:30px;color:var(--forest);font-weight:600;cursor:pointer}
-.category.active,.category:hover{background:var(--emerald);color:white}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.product{background:white;border:1px solid #e6eee9;border-radius:15px;overflow:hidden;transition:.2s}
-.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #143c3512}
-.product img{width:100%;height:180px;object-fit:cover;background:#e7eee9}
-.info{padding:16px}
-.demo{display:inline-block;background:#fff4d9;color:#87631c;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;margin-bottom:10px}
-.info h3{font-size:16px;color:var(--forest);margin-bottom:8px}
-.condition{font-size:12px;color:var(--muted)}
-.price{font-size:19px;color:var(--emerald);font-weight:800;margin:12px 0}
-.seller{font-size:12px;color:var(--muted);margin-bottom:13px}
-.contact{display:block;text-align:center;padding:11px;background:var(--emerald);color:white;text-decoration:none;border-radius:8px;font-size:13px;font-weight:700}
-.contact:hover{background:var(--forest)}
-.empty{display:none;text-align:center;padding:50px 10px;color:var(--muted);grid-column:1/-1}
-footer{text-align:center;padding:30px;background:var(--forest);color:white;font-size:13px}
-@media(max-width:1050px){.products{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:720px){.products{grid-template-columns:repeat(2,1fr)}.container{padding:30px 5%}.hero{padding:45px 5%}}
-@media(max-width:480px){.products{grid-template-columns:1fr 1fr;gap:10px}.product img{height:125px}.info{padding:11px}.info h3{font-size:14px}.price{font-size:16px}.search{flex-direction:column}.search button{padding:14px}.hero{padding:38px 5%}nav{padding:16px 5%}}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Inter,sans-serif;
+  background:var(--mist);
+  color:#263C35;
+}
+
+h1,h2,h3,.logo {
+  font-family:"Plus Jakarta Sans",sans-serif;
+}
+
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:19px 7%;
+  background:white;
+  border-bottom:1px solid #e5eee9;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+  color:var(--forest);
+  text-decoration:none;
+}
+
+.logo span {
+  color:var(--emerald);
+}
+
+nav a.back {
+  color:var(--forest);
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+}
+
+.hero {
+  padding:60px 7% 45px;
+  background:linear-gradient(120deg,var(--forest),var(--emerald));
+  color:white;
+}
+
+.hero h1 {
+  font-size:clamp(32px,5vw,50px);
+}
+
+.hero p {
+  color:#d8eee4;
+  margin-top:12px;
+}
+
+.search {
+  display:flex;
+  gap:10px;
+  max-width:720px;
+  margin-top:25px;
+}
+
+.search input {
+  flex:1;
+  min-width:0;
+  padding:16px;
+  border:0;
+  border-radius:10px;
+  font-size:15px;
+}
+
+.search button {
+  padding:0 25px;
+  border:0;
+  border-radius:10px;
+  background:var(--lime);
+  color:var(--forest);
+  font-weight:700;
+  cursor:pointer;
+}
+
+.container {
+  padding:40px 7%;
+}
+
+.topline {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.topline h2 {
+  color:var(--forest);
+}
+
+.count {
+  font-size:13px;
+  color:var(--muted);
+}
+
+.categories {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+
+.category {
+  padding:11px 18px;
+  border:1px solid #dce9e2;
+  background:white;
+  border-radius:30px;
+  color:var(--forest);
+  font-weight:600;
+  cursor:pointer;
+}
+
+.category.active,
+.category:hover {
+  background:var(--emerald);
+  color:white;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+
+.product {
+  background:white;
+  border:1px solid #e6eee9;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.product:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px #143c3512;
+}
+
+.product img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  background:#e7eee9;
+}
+
+.info {
+  padding:16px;
+}
+
+.demo {
+  display:inline-block;
+  background:#fff4d9;
+  color:#87631c;
+  padding:5px 8px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.info h3 {
+  font-size:16px;
+  color:var(--forest);
+  margin-bottom:8px;
+}
+
+.condition {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.price {
+  font-size:19px;
+  color:var(--emerald);
+  font-weight:800;
+  margin:12px 0;
+}
+
+.seller {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:13px;
+}
+
+.contact {
+  display:block;
+  text-align:center;
+  padding:11px;
+  background:var(--emerald);
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.contact:hover {
+  background:var(--forest);
+}
+
+.empty {
+  display:none;
+  text-align:center;
+  padding:50px 10px;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+footer {
+  text-align:center;
+  padding:30px;
+  background:var(--forest);
+  color:white;
+  font-size:13px;
+}
+
+@media(max-width:1050px) {
+  .products {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+@media(max-width:720px) {
+  .products {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .container {
+    padding:30px 5%;
+  }
+
+  .hero {
+    padding:45px 5%;
+  }
+}
+
+@media(max-width:480px) {
+  .products {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .product img {
+    height:125px;
+  }
+
+  .info {
+    padding:11px;
+  }
+
+  .info h3 {
+    font-size:14px;
+  }
+
+  .price {
+    font-size:16px;
+  }
+
+  .search {
+    flex-direction:column;
+  }
+
+  .search button {
+    padding:14px;
+  }
+
+  .hero {
+    padding:38px 5%;
+  }
+
+  nav {
+    padding:16px 5%;
+  }
+}
 </style>
 </head>
 
 <body>
+
 <nav>
   <a href="index.html" class="logo">Campus<span>Plug.</span></a>
   <a href="index.html" class="back">← Back Home</a>
@@ -65,20 +315,28 @@ footer{text-align:center;padding:30px;background:var(--forest);color:white;font-
 <section class="hero">
   <h1>Discover products on campus.</h1>
   <p>Explore products from the UNIBEN student marketplace.</p>
+
   <div class="search">
-    <input id="searchInput" type="search" placeholder="Search laptops, shoes, books...">
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search laptops, shoes, books..."
+    >
     <button id="searchButton">Search</button>
   </div>
 </section>
 
 <main class="container">
+
   <div class="topline">
     <h2>Explore Marketplace</h2>
-    <span class="count" id="productCount">40 demonstration products</span>
+    <span class="count" id="productCount">
+      40 demonstration products
+    </span>
   </div>
 
   <div class="categories" id="categories">
-    <button class="category active" data-category="All">All products</button>
+    <button class="category" data-category="All">All products</button>
     <button class="category" data-category="Electronics">Electronics</button>
     <button class="category" data-category="Fashion">Fashion</button>
     <button class="category" data-category="Books">Books</button>
@@ -86,7 +344,11 @@ footer{text-align:center;padding:30px;background:var(--forest);color:white;font-
   </div>
 
   <div class="products" id="productGrid"></div>
-  <div class="empty" id="emptyMessage">No matching products found. Try another search.</div>
+
+  <div class="empty" id="emptyMessage">
+    No matching products found. Try another search.
+  </div>
+
 </main>
 
 <footer>
@@ -97,6 +359,7 @@ footer{text-align:center;padding:30px;background:var(--forest);color:white;font-
 
 <script>
 const products = [
+
   // ELECTRONICS — 10
   {name:"Student Laptop",category:"Electronics",price:250000,condition:"Good condition",image:"photo-1496181133206-80ce9b88a853"},
   {name:"Wireless Mouse",category:"Electronics",price:8500,condition:"New",image:"photo-1527864550417-7fd91fc51a46"},
@@ -150,8 +413,33 @@ const grid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
 const count = document.getElementById("productCount");
 const emptyMessage = document.getElementById("emptyMessage");
+const categoryButtons = document.querySelectorAll(".category");
 
-let activeCategory = "All";
+const validCategories = [
+  "All",
+  "Electronics",
+  "Fashion",
+  "Books",
+  "Accessories"
+];
+
+// Read the category sent from the homepage.
+const pageParams = new URLSearchParams(window.location.search);
+const requestedCategory = pageParams.get("category");
+
+let activeCategory = validCategories.includes(requestedCategory)
+  ? requestedCategory
+  : "All";
+
+// Highlight the selected category on page load.
+function updateCategoryButtons() {
+  categoryButtons.forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === activeCategory
+    );
+  });
+}
 
 function formatPrice(price) {
   return "₦" + price.toLocaleString("en-NG");
@@ -161,9 +449,16 @@ function renderProducts() {
   const query = searchInput.value.trim().toLowerCase();
 
   const filtered = products.filter(product => {
-    const matchesCategory = activeCategory === "All" || product.category === activeCategory;
-    const matchesSearch = (product.name + " " + product.category + " " + product.condition)
-      .toLowerCase().includes(query);
+    const matchesCategory =
+      activeCategory === "All" ||
+      product.category === activeCategory;
+
+    const matchesSearch = (
+      product.name + " " +
+      product.category + " " +
+      product.condition
+    ).toLowerCase().includes(query);
+
     return matchesCategory && matchesSearch;
   });
 
@@ -175,44 +470,62 @@ function renderProducts() {
         loading="lazy"
         onerror="this.src='https://placehold.co/600x400/F3F8F6/143C35?text=Campus+Plug'"
       >
+
       <div class="info">
         <span class="demo">DEMO LISTING</span>
+
         <h3>${product.name}</h3>
-        <p class="condition">${product.condition} · UNIBEN</p>
-        <div class="price">${formatPrice(product.price)}</div>
-        <p class="seller">Demonstration student seller</p>
-        <a class="contact" href="product.html?name=${encodeURIComponent(product.name)}&price=${product.price}&category=${encodeURIComponent(product.category)}&condition=${encodeURIComponent(product.condition)}&image=${encodeURIComponent(product.image)}">
-  View Product Details →
-</a>
+
+        <p class="condition">
+          ${product.condition} · UNIBEN
+        </p>
+
+        <div class="price">
+          ${formatPrice(product.price)}
+        </div>
+
+        <p class="seller">
+          Demonstration student seller
+        </p>
+
+        <a
+          class="contact"
+          href="product.html?name=${encodeURIComponent(product.name)}&price=${product.price}&category=${encodeURIComponent(product.category)}&condition=${encodeURIComponent(product.condition)}&image=${encodeURIComponent(product.image)}"
+        >
+          View Product Details →
+        </a>
       </div>
     </article>
   `).join("");
 
-  count.textContent = `${filtered.length} of ${products.length} demonstration products`;
-  emptyMessage.style.display = filtered.length ? "none" : "block";
+  count.textContent =
+    `${filtered.length} of ${products.length} demonstration products`;
+
+  emptyMessage.style.display =
+    filtered.length ? "none" : "block";
 }
 
+// Category button filtering.
 document.getElementById("categories").addEventListener("click", event => {
   const button = event.target.closest("button[data-category]");
+
   if (!button) return;
 
   activeCategory = button.dataset.category;
 
-  document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
-  button.classList.add("active");
-
+  updateCategoryButtons();
   renderProducts();
 });
 
+// Search functionality.
 document.getElementById("searchButton").addEventListener("click", renderProducts);
+
 searchInput.addEventListener("input", renderProducts);
 
-function demoContact(event) {
-  event.preventDefault();
-  alert("This is a demonstration listing. Real seller contact will be connected when seller accounts are built.");
-}
-
+// Initial page setup.
+updateCategoryButtons();
 renderProducts();
 </script>
+
 </body>
 </html>
