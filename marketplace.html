@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -139,12 +137,14 @@ nav a.back {
   color:var(--forest);
   font-weight:600;
   cursor:pointer;
+  transition:.2s;
 }
 
 .category.active,
 .category:hover {
   background:var(--emerald);
   color:white;
+  border-color:var(--emerald);
 }
 
 .products {
@@ -171,6 +171,7 @@ nav a.back {
   height:180px;
   object-fit:cover;
   background:#e7eee9;
+  display:block;
 }
 
 .info {
@@ -222,6 +223,7 @@ nav a.back {
   border-radius:8px;
   font-size:13px;
   font-weight:700;
+  transition:.2s;
 }
 
 .contact:hover {
@@ -242,17 +244,18 @@ footer {
   background:var(--forest);
   color:white;
   font-size:13px;
+  line-height:1.7;
 }
 
 @media(max-width:1050px) {
   .products {
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
 }
 
 @media(max-width:720px) {
   .products {
-    grid-template-columns:repeat(2,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
   .container {
@@ -266,7 +269,7 @@ footer {
 
 @media(max-width:480px) {
   .products {
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px;
   }
 
@@ -322,7 +325,7 @@ footer {
       type="search"
       placeholder="Search laptops, shoes, books..."
     >
-    <button id="searchButton">Search</button>
+    <button id="searchButton" type="button">Search</button>
   </div>
 </section>
 
@@ -346,7 +349,8 @@ footer {
   <div class="products" id="productGrid"></div>
 
   <div class="empty" id="emptyMessage">
-    No matching products found. Try another search.
+    <h3>No products found</h3>
+    <p>Try another search or select a different category.</p>
   </div>
 
 </main>
@@ -361,52 +365,292 @@ footer {
 const products = [
 
   // ELECTRONICS — 10
-  {name:"Student Laptop",category:"Electronics",price:250000,condition:"Good condition",image:"photo-1496181133206-80ce9b88a853"},
-  {name:"Wireless Mouse",category:"Electronics",price:8500,condition:"New",image:"photo-1527864550417-7fd91fc51a46"},
-  {name:"Android Smartphone",category:"Electronics",price:145000,condition:"Used",image:"photo-1511707171634-5f897ff02aa9"},
-  {name:"Bluetooth Speaker",category:"Electronics",price:22000,condition:"New",image:"photo-1608043152269-423dbba4e7e1"},
-  {name:"Tablet Device",category:"Electronics",price:180000,condition:"Good condition",image:"photo-1544244015-0df4b3ffc6b0"},
-  {name:"Power Bank",category:"Electronics",price:15000,condition:"New",image:"photo-1609091839311-d5365f9ff1c5"},
-  {name:"Computer Keyboard",category:"Electronics",price:12000,condition:"New",image:"photo-1587829741301-dc798b83add3"},
-  {name:"Digital Camera",category:"Electronics",price:95000,condition:"Used",image:"photo-1516035069371-29a1b244cc32"},
-  {name:"Laptop Headset",category:"Electronics",price:18500,condition:"Good condition",image:"photo-1505740420928-5e560c06d30e"},
-  {name:"USB Flash Drive",category:"Electronics",price:6500,condition:"New",image:"photo-1618410320928-25228d811631"},
+  {
+    name:"Student Laptop",
+    category:"Electronics",
+    price:250000,
+    condition:"Good condition",
+    image:"photo-1496181133206-80ce9b88a853"
+  },
+  {
+    name:"Wireless Mouse",
+    category:"Electronics",
+    price:8500,
+    condition:"New",
+    image:"photo-1527864550417-7fd91fc51a46"
+  },
+  {
+    name:"Android Smartphone",
+    category:"Electronics",
+    price:145000,
+    condition:"Used",
+    image:"photo-1511707171634-5f897ff02aa9"
+  },
+  {
+    name:"Bluetooth Speaker",
+    category:"Electronics",
+    price:22000,
+    condition:"New",
+    image:"photo-1608043152269-423dbba4e7e1"
+  },
+  {
+    name:"Tablet Device",
+    category:"Electronics",
+    price:180000,
+    condition:"Good condition",
+    image:"photo-1544244015-0df4b3ffc6b0"
+  },
+  {
+    name:"Power Bank",
+    category:"Electronics",
+    price:15000,
+    condition:"New",
+    image:"photo-1609091839311-d5365f9ff1c5"
+  },
+  {
+    name:"Computer Keyboard",
+    category:"Electronics",
+    price:12000,
+    condition:"New",
+    image:"photo-1587829741301-dc798b83add3"
+  },
+  {
+    name:"Digital Camera",
+    category:"Electronics",
+    price:95000,
+    condition:"Used",
+    image:"photo-1516035069371-29a1b244cc32"
+  },
+  {
+    name:"Wireless Headphones",
+    category:"Electronics",
+    price:18500,
+    condition:"Good condition",
+    image:"photo-1505740420928-5e560c06d30b"
+  },
+  {
+    name:"USB Flash Drive",
+    category:"Electronics",
+    price:6500,
+    condition:"New",
+    image:"photo-1618410320928-25228d811631"
+  },
 
   // FASHION — 10
-  {name:"Casual Sneakers",category:"Fashion",price:35000,condition:"New",image:"photo-1542291026-7eec264c27ff"},
-  {name:"Classic T-Shirt",category:"Fashion",price:9000,condition:"New",image:"photo-1521572163474-6864f9cf17ab"},
-  {name:"Denim Jacket",category:"Fashion",price:28000,condition:"Good condition",image:"photo-1543076447-215ad9ba6923"},
-  {name:"Casual Backpack",category:"Fashion",price:18000,condition:"New",image:"photo-1553062407-98eeb64c6a62"},
-  {name:"Wristwatch",category:"Fashion",price:16000,condition:"New",image:"photo-1523275335684-37898b6baf30"},
-  {name:"Running Shoes",category:"Fashion",price:32000,condition:"New",image:"photo-1460353581641-37baddab0fa2"},
-  {name:"Hoodie",category:"Fashion",price:22000,condition:"Good condition",image:"photo-1556821840-3a63f95609a7"},
-  {name:"Casual Handbag",category:"Fashion",price:19000,condition:"New",image:"photo-1584917865442-de89df76afd3"},
-  {name:"Sunglasses",category:"Fashion",price:7500,condition:"New",image:"photo-1511499767150-a48a237f0083"},
-  {name:"Baseball Cap",category:"Fashion",price:5500,condition:"New",image:"photo-1588850561407-ed78c282e89b"},
+  {
+    name:"Casual Sneakers",
+    category:"Fashion",
+    price:35000,
+    condition:"New",
+    image:"photo-1542291026-7eec264c27ff"
+  },
+  {
+    name:"Classic T-Shirt",
+    category:"Fashion",
+    price:9000,
+    condition:"New",
+    image:"photo-1521572163474-6864f9cf17ab"
+  },
+  {
+    name:"Denim Jacket",
+    category:"Fashion",
+    price:28000,
+    condition:"Good condition",
+    image:"photo-1543076447-215ad9ba6923"
+  },
+  {
+    name:"Casual Backpack",
+    category:"Fashion",
+    price:18000,
+    condition:"New",
+    image:"photo-1553062407-98eeb64c6a62"
+  },
+  {
+    name:"Wristwatch",
+    category:"Fashion",
+    price:16000,
+    condition:"New",
+    image:"photo-1523275335684-37898b6baf30"
+  },
+  {
+    name:"Running Shoes",
+    category:"Fashion",
+    price:32000,
+    condition:"New",
+    image:"photo-1460353581641-37baddab0fa2"
+  },
+  {
+    name:"Hoodie",
+    category:"Fashion",
+    price:22000,
+    condition:"Good condition",
+    image:"photo-1556821840-3a63f95609a7"
+  },
+  {
+    name:"Casual Handbag",
+    category:"Fashion",
+    price:19000,
+    condition:"New",
+    image:"photo-1584917865442-de89df76afd3"
+  },
+  {
+    name:"Sunglasses",
+    category:"Fashion",
+    price:7500,
+    condition:"New",
+    image:"photo-1511499767150-a48a237f0083"
+  },
+  {
+    name:"Baseball Cap",
+    category:"Fashion",
+    price:5500,
+    condition:"New",
+    image:"photo-1588850561407-ed78c282e89b"
+  },
 
   // BOOKS — 10
-  {name:"Academic Textbooks",category:"Books",price:12000,condition:"Used",image:"photo-1544947950-fa07a98d237f"},
-  {name:"Business Studies Book",category:"Books",price:8500,condition:"Good condition",image:"photo-1543002588-bfa74002ed7e"},
-  {name:"Computer Science Guide",category:"Books",price:15000,condition:"New",image:"photo-1532012197267-da84d127e765"},
-  {name:"Engineering Handbook",category:"Books",price:18000,condition:"Used",image:"photo-1512820790803-83ca734da794"},
-  {name:"Mathematics Workbook",category:"Books",price:6500,condition:"New",image:"photo-1507842217343-583bb7270b66"},
-  {name:"Novel Collection",category:"Books",price:9000,condition:"Good condition",image:"photo-1519682337058-a94d519337bc"},
-  {name:"Economics Textbook",category:"Books",price:11000,condition:"Used",image:"photo-1497633762265-9d179a990aa6"},
-  {name:"Chemistry Textbook",category:"Books",price:14000,condition:"New",image:"photo-1531058020387-3be344556be6"},
-  {name:"Biology Study Guide",category:"Books",price:9500,condition:"Good condition",image:"photo-1516979187457-637abb4f9353"},
-  {name:"Study Notes Bundle",category:"Books",price:5000,condition:"New",image:"photo-1456513080510-7bf3a84b82f8"},
+  {
+    name:"Academic Textbooks",
+    category:"Books",
+    price:12000,
+    condition:"Used",
+    image:"photo-1544947950-fa07a98d237f"
+  },
+  {
+    name:"Business Studies Book",
+    category:"Books",
+    price:8500,
+    condition:"Good condition",
+    image:"photo-1543002588-bfa74002ed7e"
+  },
+  {
+    name:"Computer Science Guide",
+    category:"Books",
+    price:15000,
+    condition:"New",
+    image:"photo-1532012197267-da84d127e765"
+  },
+  {
+    name:"Engineering Handbook",
+    category:"Books",
+    price:18000,
+    condition:"Used",
+    image:"photo-1512820790803-83ca734da794"
+  },
+  {
+    name:"Mathematics Workbook",
+    category:"Books",
+    price:6500,
+    condition:"New",
+    image:"photo-1507842217343-583bb7270b66"
+  },
+  {
+    name:"Novel Collection",
+    category:"Books",
+    price:9000,
+    condition:"Good condition",
+    image:"photo-1519682337058-a94d519337bc"
+  },
+  {
+    name:"Economics Textbook",
+    category:"Books",
+    price:11000,
+    condition:"Used",
+    image:"photo-1497633762265-9d179a990aa6"
+  },
+  {
+    name:"Chemistry Textbook",
+    category:"Books",
+    price:14000,
+    condition:"New",
+    image:"photo-1531058020387-3be344556be6"
+  },
+  {
+    name:"Biology Study Guide",
+    category:"Books",
+    price:9500,
+    condition:"Good condition",
+    image:"photo-1516979187457-637abb4f9353"
+  },
+  {
+    name:"Study Notes Bundle",
+    category:"Books",
+    price:5000,
+    condition:"New",
+    image:"photo-1456513080510-7bf3a84b82f8"
+  },
 
   // ACCESSORIES — 10
-  {name:"Wireless Headphones",category:"Accessories",price:18500,condition:"Good condition",image:"photo-1505740420928-5e560c06d30e"},
-  {name:"Phone Case",category:"Accessories",price:4500,condition:"New",image:"photo-1601593346740-925612772716"},
-  {name:"Water Bottle",category:"Accessories",price:5500,condition:"New",image:"photo-1602143407151-7111542de6e8"},
-  {name:"Laptop Sleeve",category:"Accessories",price:8500,condition:"New",image:"photo-1496181133206-80ce9b88a853"},
-  {name:"Desk Lamp",category:"Accessories",price:12000,condition:"New",image:"photo-1507473885765-e6ed057f782c"},
-  {name:"Travel Mug",category:"Accessories",price:6500,condition:"New",image:"photo-1514228742587-6b1558fcca3d"},
-  {name:"Portable Fan",category:"Accessories",price:9500,condition:"New",image:"photo-1608319992025-0a5a8c4c4d7c"},
-  {name:"Wallet",category:"Accessories",price:7000,condition:"Good condition",image:"photo-1627123424574-724758594e93"},
-  {name:"Notebook Set",category:"Accessories",price:4000,condition:"New",image:"photo-1531346878377-a5be20888e57"},
-  {name:"Reading Glasses",category:"Accessories",price:6000,condition:"New",image:"photo-1517841905240-472988babdf9"}
+  {
+    name:"Phone Case",
+    category:"Accessories",
+    price:4500,
+    condition:"New",
+    image:"photo-1601593346740-925612772716"
+  },
+  {
+    name:"Water Bottle",
+    category:"Accessories",
+    price:5500,
+    condition:"New",
+    image:"photo-1602143407151-7111542de6e8"
+  },
+  {
+    name:"Laptop Sleeve",
+    category:"Accessories",
+    price:8500,
+    condition:"New",
+    image:"photo-1496181133206-80ce9b88a853"
+  },
+  {
+    name:"Desk Lamp",
+    category:"Accessories",
+    price:12000,
+    condition:"New",
+    image:"photo-1507473885765-e6ed057f782c"
+  },
+  {
+    name:"Travel Mug",
+    category:"Accessories",
+    price:6500,
+    condition:"New",
+    image:"photo-1514228742587-6b1558fcca3d"
+  },
+  {
+    name:"Portable Fan",
+    category:"Accessories",
+    price:9500,
+    condition:"New",
+    image:"photo-1608319992025-0a5a8c4c4d7c"
+  },
+  {
+    name:"Wallet",
+    category:"Accessories",
+    price:7000,
+    condition:"Good condition",
+    image:"photo-1627123424574-724758594e93"
+  },
+  {
+    name:"Notebook Set",
+    category:"Accessories",
+    price:4000,
+    condition:"New",
+    image:"photo-1531346878377-a5be20888e57"
+  },
+  {
+    name:"Reading Glasses",
+    category:"Accessories",
+    price:6000,
+    condition:"New",
+    image:"photo-1517841905240-472988babdf9"
+  },
+  {
+    name:"Student Key Holder",
+    category:"Accessories",
+    price:3500,
+    condition:"New",
+    image:"photo-1553062407-98eeb64c6a62"
+  }
 ];
 
 const grid = document.getElementById("productGrid");
@@ -423,15 +667,24 @@ const validCategories = [
   "Accessories"
 ];
 
-// Read the category sent from the homepage.
+// Read category and search information from the URL.
 const pageParams = new URLSearchParams(window.location.search);
+
 const requestedCategory = pageParams.get("category");
+const requestedSearch = pageParams.get("q") || "";
 
 let activeCategory = validCategories.includes(requestedCategory)
   ? requestedCategory
   : "All";
 
-// Highlight the selected category on page load.
+searchInput.value = requestedSearch;
+
+// Format Nigerian Naira prices.
+function formatPrice(price) {
+  return "₦" + price.toLocaleString("en-NG");
+}
+
+// Highlight the currently selected category.
 function updateCategoryButtons() {
   categoryButtons.forEach(button => {
     button.classList.toggle(
@@ -441,14 +694,13 @@ function updateCategoryButtons() {
   });
 }
 
-function formatPrice(price) {
-  return "₦" + price.toLocaleString("en-NG");
-}
-
+// Create product cards and apply filters.
 function renderProducts() {
+
   const query = searchInput.value.trim().toLowerCase();
 
   const filtered = products.filter(product => {
+
     const matchesCategory =
       activeCategory === "All" ||
       product.category === activeCategory;
@@ -462,41 +714,57 @@ function renderProducts() {
     return matchesCategory && matchesSearch;
   });
 
-  grid.innerHTML = filtered.map(product => `
-    <article class="product">
-      <img
-        src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=700&q=80"
-        alt="${product.name}"
-        loading="lazy"
-        onerror="this.src='https://placehold.co/600x400/F3F8F6/143C35?text=Campus+Plug'"
-      >
+  grid.innerHTML = filtered.map(product => {
 
-      <div class="info">
-        <span class="demo">DEMO LISTING</span>
+    const imageURL =
+      "https://images.unsplash.com/" +
+      product.image +
+      "?auto=format&fit=crop&w=700&q=80";
 
-        <h3>${product.name}</h3>
+    const detailsURL =
+      "product.html?name=" + encodeURIComponent(product.name) +
+      "&price=" + product.price +
+      "&category=" + encodeURIComponent(product.category) +
+      "&condition=" + encodeURIComponent(product.condition) +
+      "&image=" + encodeURIComponent(product.image);
 
-        <p class="condition">
-          ${product.condition} · UNIBEN
-        </p>
+    return `
+      <article class="product">
 
-        <div class="price">
-          ${formatPrice(product.price)}
+        <img
+          src="${imageURL}"
+          alt="${product.name}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x400/F3F8F6/143C35?text=Campus+Plug'"
+        >
+
+        <div class="info">
+
+          <span class="demo">DEMO LISTING</span>
+
+          <h3>${product.name}</h3>
+
+          <p class="condition">
+            ${product.condition} · UNIBEN
+          </p>
+
+          <div class="price">
+            ${formatPrice(product.price)}
+          </div>
+
+          <p class="seller">
+            Demonstration student seller
+          </p>
+
+          <a class="contact" href="${detailsURL}">
+            View Product Details →
+          </a>
+
         </div>
 
-        <p class="seller">
-          Demonstration student seller
-        </p>
-
-        <a
-          class="contact"
-          href="product.html?name=${encodeURIComponent(product.name)}&price=${product.price}&category=${encodeURIComponent(product.category)}&condition=${encodeURIComponent(product.condition)}&image=${encodeURIComponent(product.image)}"
-        >
-          View Product Details →
-        </a>
-      </div>
-    </article>
-  `).join("");
+      </article>
+    `;
+  }).join("");
 
   count.textContent =
     `${filtered.length} of ${products.length} demonstration products`;
@@ -505,8 +773,9 @@ function renderProducts() {
     filtered.length ? "none" : "block";
 }
 
-// Category button filtering.
+// Category selection.
 document.getElementById("categories").addEventListener("click", event => {
+
   const button = event.target.closest("button[data-category]");
 
   if (!button) return;
@@ -515,11 +784,24 @@ document.getElementById("categories").addEventListener("click", event => {
 
   updateCategoryButtons();
   renderProducts();
+
+  const newURL = new URL(window.location.href);
+
+  if (activeCategory === "All") {
+    newURL.searchParams.delete("category");
+  } else {
+    newURL.searchParams.set("category", activeCategory);
+  }
+
+  history.replaceState({}, "", newURL);
 });
 
-// Search functionality.
-document.getElementById("searchButton").addEventListener("click", renderProducts);
+// Search button.
+document.getElementById("searchButton").addEventListener("click", () => {
+  renderProducts();
+});
 
+// Search as the user types.
 searchInput.addEventListener("input", renderProducts);
 
 // Initial page setup.
