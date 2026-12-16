@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +27,7 @@ nav a.back{color:var(--forest);text-decoration:none;font-size:14px;font-weight:6
 .breadcrumb{font-size:13px;color:var(--muted);margin-bottom:25px}
 .breadcrumb a{color:var(--emerald);text-decoration:none}
 .details{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;background:white;padding:25px;border-radius:18px;border:1px solid #e6eee9}
-.image-box{background:var(--mist);border-radius:14px;overflow:hidden}
+.image-box{background:var(--mist);border-radius:14px;overflow:hidden;min-height:300px}
 .image-box img{width:100%;height:430px;object-fit:cover;display:block}
 .demo{display:inline-block;background:#fff4d9;color:#87631c;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:15px}
 .info{padding:15px 5px}
@@ -88,8 +87,6 @@ footer{text-align:center;padding:28px;background:var(--forest);color:white;font-
       <h3>Product description</h3>
       <p class="description" id="productDescription">
         This is a demonstration product listing on Campus Plug.
-        Product descriptions will be supplied by sellers when real
-        seller accounts are introduced.
       </p>
 
       <div class="seller">
@@ -122,22 +119,42 @@ const category = params.get("category");
 const condition = params.get("condition");
 const image = params.get("image");
 
+const productImage = document.getElementById("productImage");
+
+const fallbackImage =
+  "https://placehold.co/700x500/F3F8F6/143C35?text=Campus+Plug";
+
+// If the selected image fails, show the backup image.
+productImage.onerror = function() {
+  this.onerror = null;
+  this.src = fallbackImage;
+};
+
 if (name && Number.isFinite(price) && price >= 0 && category && condition && image) {
   document.getElementById("productName").textContent = name;
+
   document.getElementById("productPrice").textContent =
     "₦" + price.toLocaleString("en-NG");
+
   document.getElementById("productCategory").textContent = category;
   document.getElementById("productCondition").textContent = condition;
-  document.getElementById("productImage").src =
-    "https://images.unsplash.com/" + image + "?auto=format&fit=crop&w=900&q=85";
-  document.getElementById("productImage").alt = name;
+
+  productImage.src =
+    "https://images.unsplash.com/" +
+    encodeURIComponent(image) +
+    "?auto=format&fit=crop&w=900&q=85";
+
+  productImage.alt = name;
+
   document.getElementById("productDescription").textContent =
     name + " is a demonstration listing in the " + category +
     " category. A real seller will provide the full product description.";
 } else {
   document.getElementById("productName").textContent = "Product not found";
+
   document.getElementById("productDescription").textContent =
     "Please return to the marketplace and select a product.";
+
   document.getElementById("contactButton").style.display = "none";
 }
 
