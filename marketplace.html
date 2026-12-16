@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketplace | Campus Plug</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --emerald: #087F5B;
+  --forest: #143C35;
+  --lime: #B8E986;
+  --mist: #F3F8F6;
+  --white: #FFFFFF;
+  --text: #263C35;
+  --muted: #71817A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--mist);
+  color: var(--text);
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: white;
+  border-bottom: 1px solid #e5eee9;
+}
+
+.logo {
+  color: var(--forest);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo span { color: var(--emerald); }
+
+nav a {
+  color: var(--forest);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 65px 7% 45px;
+  background: linear-gradient(120deg, #143C35, #087F5B);
+  color: white;
+}
+
+.hero p {
+  color: #d8eee4;
+  margin-top: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  max-width: 650px;
+}
+
+.search {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+  max-width: 700px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.search button {
+  border: 0;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: var(--lime);
+  color: var(--forest);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.container {
+  padding: 45px 7%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.section-heading h2 { color: var(--forest); }
+
+.categories {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.category {
+  border: 1px solid #dce9e2;
+  background: white;
+  padding: 11px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.category.active,
+.category:hover {
+  background: var(--emerald);
+  color: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.product {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e6eee9;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #143c3512;
+}
+
+.product img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #e7eee9;
+}
+
+.product-info { padding: 19px; }
+
+.demo {
+  display: inline-block;
+  background: #fff4d9;
+  color: #87631c;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.product h3 {
+  color: var(--forest);
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.price {
+  color: var(--emerald);
+  font-size: 19px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.seller {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.contact {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: var(--emerald);
+  color: white;
+  padding: 12px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.contact:hover { background: var(--forest); }
+
+.empty {
+  display: none;
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+footer {
+  padding: 30px 7%;
+  text-align: center;
+  background: var(--forest);
+  color: white;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  nav { padding: 17px 5%; }
+  .hero { padding: 48px 5% 35px; }
+  .container { padding: 35px 5%; }
+  .products { grid-template-columns: 1fr; }
+  .search { flex-direction: column; }
+  .search button { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Campus<span>Plug.</span></a>
+  <a href="index.html">← Back to Home</a>
+</nav>
+
+<section class="hero">
+  <h1>Discover what's happening on campus.</h1>
+  <p>Find products and connect with student sellers at UNIBEN.</p>
+
+  <div class="search">
+    <input type="search" id="searchInput" placeholder="Search products, e.g. laptop, shoes...">
+    <button onclick="searchProducts()">Search</button>
+  </div>
+</section>
+
+<main class="container">
+  <div class="section-heading">
+    <h2>Explore Marketplace</h2>
+    <span style="color:#71817A;font-size:13px;">UNIBEN Pilot</span>
+  </div>
+
+  <div class="categories">
+    <button class="category active" onclick="filterCategory('all', this)">All</button>
+    <button class="category" onclick="filterCategory('Electronics', this)">Electronics</button>
+    <button class="category" onclick="filterCategory('Fashion', this)">Fashion</button>
+    <button class="category" onclick="filterCategory('Books', this)">Books</button>
+    <button class="category" onclick="filterCategory('Accessories', this)">Accessories</button>
+  </div>
+
+  <div class="products" id="productGrid">
+
+    <article class="product" data-category="Electronics">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700" alt="Laptop">
+      <div class="product-info">
+        <span class="demo">DEMO LISTING</span>
+        <h3>Student Laptop</h3>
+        <p>Good condition · UNIBEN</p>
+        <div class="price">₦250,000</div>
+        <p class="seller">Demo seller · Student vendor</p>
+        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
+      </div>
+    </article>
+
+    <article class="product" data-category="Fashion">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="Sneakers">
+      <div class="product-info">
+        <span class="demo">DEMO LISTING</span>
+        <h3>Casual Sneakers</h3>
+        <p>New · UNIBEN</p>
+        <div class="price">₦35,000</div>
+        <p class="seller">Demo seller · Student vendor</p>
+        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
+      </div>
+    </article>
+
+    <article class="product" data-category="Books">
+      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700" alt="Books">
+      <div class="product-info">
+        <span class="demo">DEMO LISTING</span>
+        <h3>Academic Textbooks</h3>
+        <p>Used · UNIBEN</p>
+        <div class="price">₦12,000</div>
+        <p class="seller">Demo seller · Student vendor</p>
+        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
+      </div>
+    </article>
+
+    <article class="product" data-category="Accessories">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700" alt="Headphones">
+      <div class="product-info">
+        <span class="demo">DEMO LISTING</span>
+        <h3>Wireless Headphones</h3>
+        <p>Good condition · UNIBEN</p>
+        <div class="price">₦18,500</div>
+        <p class="seller">Demo seller · Student vendor</p>
+        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
+      </div>
+    </article>
+
+    <p class="empty" id="emptyMessage">No matching products found. Try another search.</p>
+  </div>
+</main>
+
+<footer>
+  Campus Plug · Built for campus commerce.
+  <br><br>
+  Demonstration listings only. Products, sellers and prices are not real or verified.
+</footer>
+
+<script>
+let selectedCategory = "all";
+
+function filterCategory(category, button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".category").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  searchProducts();
+}
+
+function searchProducts() {
+  const query = document.getElementById("searchInput").value.toLowerCase();
+  const products = document.querySelectorAll(".product");
+  let visible = 0;
+
+  products.forEach(product => {
+    const matchesText = product.innerText.toLowerCase().includes(query);
+    const matchesCategory =
+      selectedCategory === "all" ||
+      product.dataset.category === selectedCategory;
+
+    if (matchesText && matchesCategory) {
+      product.style.display = "block";
+      visible++;
+    } else {
+      product.style.display = "none";
+    }
+  });
+
+  document.getElementById("emptyMessage").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+function demoContact(event) {
+  event.preventDefault();
+  alert("This is a demonstration listing. Real seller contact will be connected when seller accounts are built.");
+}
+</script>
+
+</body>
+</html>
