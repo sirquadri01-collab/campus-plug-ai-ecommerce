@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Plug | Campus Marketplace</title>
+  <meta name="description" content="Discover products and student talent on Campus Plug.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #087F5B;
+      --forest: #143C35;
+      --lime: #B8E986;
+      --mist: #F3F8F6;
+      --white: #FFFFFF;
+      --ink: #172D28;
+      --muted: #71817B;
+      --line: #E4ECE8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--forest);
+      letter-spacing: -1px;
+    }
+
+    .brand span { color: var(--green); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-button, .primary-button {
+      background: var(--green);
+      color: white;
+      border: 0;
+      padding: 12px 19px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: var(--mist);
+      padding: 76px 0 70px;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: #E5F2EC;
+      color: var(--green);
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+      color: var(--forest);
+    }
+
+    h1 span { color: var(--green); }
+
+    .hero-content p {
+      color: var(--muted);
+      font-size: 17px;
+      margin: 20px auto 28px;
+      max-width: 590px;
+    }
+
+    .search-panel {
+      display: flex;
+      background: white;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      box-shadow: 0 12px 35px #143c3510;
+      gap: 9px;
+      max-width: 740px;
+      margin: auto;
+    }
+
+    .search-panel select, .search-panel input {
+      border: 0;
+      outline: 0;
+      padding: 12px;
+      min-width: 0;
+      font: inherit;
+      background: white;
+    }
+
+    .search-panel select { width: 185px; }
+    .search-panel input { flex: 1; }
+    .search-panel button { white-space: nowrap; }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 26px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    section { padding: 66px 0; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 27px;
+    }
+
+    .section-heading h2 {
+      font-size: 29px;
+      color: var(--forest);
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .text-link {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .category {
+      padding: 23px;
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .category:hover {
+      border-color: var(--green);
+      transform: translateY(-3px);
+    }
+
+    .category small {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 5px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .product-card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: var(--mist);
+    }
+
+    .product-info { padding: 17px; }
+
+    .product-info small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .product-info h3 {
+      font-size: 17px;
+      margin: 6px 0;
+    }
+
+    .price {
+      color: var(--green);
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .sample-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .seller-banner {
+      background: var(--forest);
+      color: white;
+      border-radius: 19px;
+      padding: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .seller-banner h2 { font-size: 29px; }
+    .seller-banner p { color: #D0DED8; margin-top: 8px; }
+    .seller-banner .primary-button {
+      background: var(--lime);
+      color: var(--forest);
+      flex-shrink: 0;
+    }
+
+    footer {
+      background: var(--mist);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding: 55px 0; }
+      .search-panel { flex-direction: column; }
+      .search-panel select { width: 100%; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-grid { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .seller-banner { align-items: start; flex-direction: column; padding: 29px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#">Campus<span>Plug</span></a>
+        <div class="nav-links">
+          <a href="#categories">Categories</a>
+          <a href="#products">Explore products</a>
+          <a href="#sell">Become a seller</a>
+        </div>
+        <a class="nav-button" href="#sell">Start selling</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow">YOUR CAMPUS. YOUR MARKETPLACE.</span>
+        <h1>Discover more.<br><span>Buy and sell on campus.</span></h1>
+        <p>Find useful products, discover student businesses and connect with talented people in your university community.</p>
+
+        <form class="search-panel" onsubmit="event.preventDefault(); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <select aria-label="Choose university">
+            <option value="">Select your university</option>
+            <option>University of Benin (UNIBEN)</option>
+            <option>University of Lagos (UNILAG)</option>
+            <option>University of Ibadan (UI)</option>
+            <option>Obafemi Awolowo University (OAU)</option>
+            <option>University of Nigeria, Nsukka (UNN)</option>
+            <option>Other university</option>
+          </select>
+          <input type="search" placeholder="What are you looking for?" aria-label="Search products">
+          <button class="primary-button" type="submit">Search</button>
+        </form>
+
+        <div class="trust-row">
+          <span>Campus-focused discovery</span>
+          <span>Student sellers</span>
+          <span>Local talent</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>Explore categories</h2>
+            <p>Find what you need around your campus.</p>
+          </div>
+          <a class="text-link" href="#products">Explore all products →</a>
+        </div>
+
+        <div class="category-grid">
+          <a class="category" href="#products">Electronics<small>Phones, accessories and more</small></a>
+          <a class="category" href="#products">Fashion<small>Clothing, shoes and style</small></a>
+          <a class="category" href="#products">Books & Study<small>Textbooks and study supplies</small></a>
+          <a class="category" href="#products">Home & Living<small>Useful everyday essentials</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" style="background:#FAFCFB;">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>Explore campus finds</h2>
+            <p>Example products to demonstrate how the marketplace will look.</p>
+          </div>
+          <a class="text-link" href="#categories">Browse categories →</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30b?auto=format&fit=crop&w=700&q=80" alt="Wireless headphones">
+            <div class="product-info">
+              <small>Electronics · UNIBEN demo listing</small>
+              <h3>Wireless headphones</h3>
+              <p>Sample listing for demonstration.</p>
+              <div class="price">₦18,500</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Red sneakers">
+            <div class="product-info">
+              <small>Fashion · UNIBEN demo listing</small>
+              <h3>Everyday sneakers</h3>
+              <p>Sample listing for demonstration.</p>
+              <div class="price">₦25,000</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=80" alt="Books">
+            <div class="product-info">
+              <small>Books · UNIBEN demo listing</small>
+              <h3>Study book collection</h3>
+              <p>Sample listing for demonstration.</p>
+              <div class="price">₦7,500</div>
+            </div>
+          </article>
+        </div>
+
+        <p class="sample-note">Demonstration content only. These are not real or verified products or seller offers.</p>
+      </div>
+    </section>
+
+    <section id="sell">
+      <div class="container">
+        <div class="seller-banner">
+          <div>
+            <h2>Have something to sell?</h2>
+            <p>Create your student shop and introduce your products to your campus community.</p>
+          </div>
+          <a class="primary-button" href="mailto:hello@example.com">Become a seller</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span class="brand">Campus<span>Plug</span></span>
+      <span>University marketplace concept · UNIBEN pilot</span>
+      <span>© 2026 Campus Plug — working project name</span>
+    </div>
+  </footer>
+
+</body>
+</html>
