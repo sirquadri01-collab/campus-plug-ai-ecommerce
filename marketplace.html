@@ -181,7 +181,9 @@ function renderProducts() {
         <p class="condition">${product.condition} · UNIBEN</p>
         <div class="price">${formatPrice(product.price)}</div>
         <p class="seller">Demonstration student seller</p>
-        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
+        <a class="contact" href="product.html?name=${encodeURIComponent(product.name)}&price=${product.price}&category=${encodeURIComponent(product.category)}&condition=${encodeURIComponent(product.condition)}&image=${encodeURIComponent(product.image)}">
+  View Product Details →
+</a>
       </div>
     </article>
   `).join("");
