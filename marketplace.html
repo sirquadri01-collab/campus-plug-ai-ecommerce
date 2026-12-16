@@ -4,372 +4,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marketplace | Campus Plug</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Campus Plug | Marketplace</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --emerald: #087F5B;
-  --forest: #143C35;
-  --lime: #B8E986;
-  --mist: #F3F8F6;
-  --white: #FFFFFF;
-  --text: #263C35;
-  --muted: #71817A;
+  --emerald:#087F5B;
+  --forest:#143C35;
+  --lime:#B8E986;
+  --mist:#F3F8F6;
+  --white:#FFFFFF;
+  --muted:#71817A;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--mist);
-  color: var(--text);
-}
-
-h1, h2, h3, .logo {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 7%;
-  background: white;
-  border-bottom: 1px solid #e5eee9;
-}
-
-.logo {
-  color: var(--forest);
-  font-size: 23px;
-  font-weight: 800;
-}
-
-.logo span { color: var(--emerald); }
-
-nav a {
-  color: var(--forest);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.hero {
-  padding: 65px 7% 45px;
-  background: linear-gradient(120deg, #143C35, #087F5B);
-  color: white;
-}
-
-.hero p {
-  color: #d8eee4;
-  margin-top: 12px;
-}
-
-.hero h1 {
-  font-size: clamp(32px, 5vw, 52px);
-  max-width: 650px;
-}
-
-.search {
-  display: flex;
-  gap: 10px;
-  margin-top: 28px;
-  max-width: 700px;
-}
-
-.search input {
-  flex: 1;
-  min-width: 0;
-  padding: 16px;
-  border: 0;
-  border-radius: 10px;
-  font-size: 15px;
-}
-
-.search button {
-  border: 0;
-  padding: 0 24px;
-  border-radius: 10px;
-  background: var(--lime);
-  color: var(--forest);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.container {
-  padding: 45px 7%;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 24px;
-}
-
-.section-heading h2 { color: var(--forest); }
-
-.categories {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 35px;
-}
-
-.category {
-  border: 1px solid #dce9e2;
-  background: white;
-  padding: 11px 17px;
-  border-radius: 30px;
-  cursor: pointer;
-  color: var(--forest);
-  font-weight: 600;
-}
-
-.category.active,
-.category:hover {
-  background: var(--emerald);
-  color: white;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.product {
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid #e6eee9;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.product:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px #143c3512;
-}
-
-.product img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  background: #e7eee9;
-}
-
-.product-info { padding: 19px; }
-
-.demo {
-  display: inline-block;
-  background: #fff4d9;
-  color: #87631c;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.product h3 {
-  color: var(--forest);
-  margin-bottom: 8px;
-  font-size: 17px;
-}
-
-.price {
-  color: var(--emerald);
-  font-size: 19px;
-  font-weight: 800;
-  margin: 12px 0;
-}
-
-.seller {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 15px;
-}
-
-.contact {
-  display: block;
-  text-align: center;
-  text-decoration: none;
-  background: var(--emerald);
-  color: white;
-  padding: 12px;
-  border-radius: 9px;
-  font-weight: 700;
-}
-
-.contact:hover { background: var(--forest); }
-
-.empty {
-  display: none;
-  text-align: center;
-  padding: 40px;
-  color: var(--muted);
-  grid-column: 1 / -1;
-}
-
-footer {
-  padding: 30px 7%;
-  text-align: center;
-  background: var(--forest);
-  color: white;
-  font-size: 13px;
-}
-
-@media (max-width: 800px) {
-  .products { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 520px) {
-  nav { padding: 17px 5%; }
-  .hero { padding: 48px 5% 35px; }
-  .container { padding: 35px 5%; }
-  .products { grid-template-columns: 1fr; }
-  .search { flex-direction: column; }
-  .search button { padding: 15px; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--mist);color:#263C35}
+h1,h2,h3,.logo{font-family:"Plus Jakarta Sans",sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:19px 7%;background:white;border-bottom:1px solid #e5eee9}
+.logo{font-size:23px;font-weight:800;color:var(--forest);text-decoration:none}
+.logo span{color:var(--emerald)}
+nav a.back{color:var(--forest);text-decoration:none;font-weight:600;font-size:14px}
+.hero{padding:60px 7% 45px;background:linear-gradient(120deg,var(--forest),var(--emerald));color:white}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{color:#d8eee4;margin-top:12px}
+.search{display:flex;gap:10px;max-width:720px;margin-top:25px}
+.search input{flex:1;min-width:0;padding:16px;border:0;border-radius:10px;font-size:15px}
+.search button{padding:0 25px;border:0;border-radius:10px;background:var(--lime);color:var(--forest);font-weight:700;cursor:pointer}
+.container{padding:40px 7%}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.topline h2{color:var(--forest)}
+.count{font-size:13px;color:var(--muted)}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.category{padding:11px 18px;border:1px solid #dce9e2;background:white;border-radius:30px;color:var(--forest);font-weight:600;cursor:pointer}
+.category.active,.category:hover{background:var(--emerald);color:white}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{background:white;border:1px solid #e6eee9;border-radius:15px;overflow:hidden;transition:.2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #143c3512}
+.product img{width:100%;height:180px;object-fit:cover;background:#e7eee9}
+.info{padding:16px}
+.demo{display:inline-block;background:#fff4d9;color:#87631c;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;margin-bottom:10px}
+.info h3{font-size:16px;color:var(--forest);margin-bottom:8px}
+.condition{font-size:12px;color:var(--muted)}
+.price{font-size:19px;color:var(--emerald);font-weight:800;margin:12px 0}
+.seller{font-size:12px;color:var(--muted);margin-bottom:13px}
+.contact{display:block;text-align:center;padding:11px;background:var(--emerald);color:white;text-decoration:none;border-radius:8px;font-size:13px;font-weight:700}
+.contact:hover{background:var(--forest)}
+.empty{display:none;text-align:center;padding:50px 10px;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;padding:30px;background:var(--forest);color:white;font-size:13px}
+@media(max-width:1050px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.products{grid-template-columns:repeat(2,1fr)}.container{padding:30px 5%}.hero{padding:45px 5%}}
+@media(max-width:480px){.products{grid-template-columns:1fr 1fr;gap:10px}.product img{height:125px}.info{padding:11px}.info h3{font-size:14px}.price{font-size:16px}.search{flex-direction:column}.search button{padding:14px}.hero{padding:38px 5%}nav{padding:16px 5%}}
 </style>
 </head>
 
 <body>
-
 <nav>
   <a href="index.html" class="logo">Campus<span>Plug.</span></a>
-  <a href="index.html">← Back to Home</a>
+  <a href="index.html" class="back">← Back Home</a>
 </nav>
 
 <section class="hero">
-  <h1>Discover what's happening on campus.</h1>
-  <p>Find products and connect with student sellers at UNIBEN.</p>
-
+  <h1>Discover products on campus.</h1>
+  <p>Explore products from the UNIBEN student marketplace.</p>
   <div class="search">
-    <input type="search" id="searchInput" placeholder="Search products, e.g. laptop, shoes...">
-    <button onclick="searchProducts()">Search</button>
+    <input id="searchInput" type="search" placeholder="Search laptops, shoes, books...">
+    <button id="searchButton">Search</button>
   </div>
 </section>
 
 <main class="container">
-  <div class="section-heading">
+  <div class="topline">
     <h2>Explore Marketplace</h2>
-    <span style="color:#71817A;font-size:13px;">UNIBEN Pilot</span>
+    <span class="count" id="productCount">40 demonstration products</span>
   </div>
 
-  <div class="categories">
-    <button class="category active" onclick="filterCategory('all', this)">All</button>
-    <button class="category" onclick="filterCategory('Electronics', this)">Electronics</button>
-    <button class="category" onclick="filterCategory('Fashion', this)">Fashion</button>
-    <button class="category" onclick="filterCategory('Books', this)">Books</button>
-    <button class="category" onclick="filterCategory('Accessories', this)">Accessories</button>
+  <div class="categories" id="categories">
+    <button class="category active" data-category="All">All products</button>
+    <button class="category" data-category="Electronics">Electronics</button>
+    <button class="category" data-category="Fashion">Fashion</button>
+    <button class="category" data-category="Books">Books</button>
+    <button class="category" data-category="Accessories">Accessories</button>
   </div>
 
-  <div class="products" id="productGrid">
-
-    <article class="product" data-category="Electronics">
-      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700" alt="Laptop">
-      <div class="product-info">
-        <span class="demo">DEMO LISTING</span>
-        <h3>Student Laptop</h3>
-        <p>Good condition · UNIBEN</p>
-        <div class="price">₦250,000</div>
-        <p class="seller">Demo seller · Student vendor</p>
-        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
-      </div>
-    </article>
-
-    <article class="product" data-category="Fashion">
-      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="Sneakers">
-      <div class="product-info">
-        <span class="demo">DEMO LISTING</span>
-        <h3>Casual Sneakers</h3>
-        <p>New · UNIBEN</p>
-        <div class="price">₦35,000</div>
-        <p class="seller">Demo seller · Student vendor</p>
-        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
-      </div>
-    </article>
-
-    <article class="product" data-category="Books">
-      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700" alt="Books">
-      <div class="product-info">
-        <span class="demo">DEMO LISTING</span>
-        <h3>Academic Textbooks</h3>
-        <p>Used · UNIBEN</p>
-        <div class="price">₦12,000</div>
-        <p class="seller">Demo seller · Student vendor</p>
-        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
-      </div>
-    </article>
-
-    <article class="product" data-category="Accessories">
-      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700" alt="Headphones">
-      <div class="product-info">
-        <span class="demo">DEMO LISTING</span>
-        <h3>Wireless Headphones</h3>
-        <p>Good condition · UNIBEN</p>
-        <div class="price">₦18,500</div>
-        <p class="seller">Demo seller · Student vendor</p>
-        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
-      </div>
-    </article>
-
-    <p class="empty" id="emptyMessage">No matching products found. Try another search.</p>
-  </div>
+  <div class="products" id="productGrid"></div>
+  <div class="empty" id="emptyMessage">No matching products found. Try another search.</div>
 </main>
 
 <footer>
   Campus Plug · Built for campus commerce.
   <br><br>
-  Demonstration listings only. Products, sellers and prices are not real or verified.
+  All 40 listings are demonstrations. Prices, products and sellers are not real or verified.
 </footer>
 
 <script>
-let selectedCategory = "all";
+const products = [
+  // ELECTRONICS — 10
+  {name:"Student Laptop",category:"Electronics",price:250000,condition:"Good condition",image:"photo-1496181133206-80ce9b88a853"},
+  {name:"Wireless Mouse",category:"Electronics",price:8500,condition:"New",image:"photo-1527864550417-7fd91fc51a46"},
+  {name:"Android Smartphone",category:"Electronics",price:145000,condition:"Used",image:"photo-1511707171634-5f897ff02aa9"},
+  {name:"Bluetooth Speaker",category:"Electronics",price:22000,condition:"New",image:"photo-1608043152269-423dbba4e7e1"},
+  {name:"Tablet Device",category:"Electronics",price:180000,condition:"Good condition",image:"photo-1544244015-0df4b3ffc6b0"},
+  {name:"Power Bank",category:"Electronics",price:15000,condition:"New",image:"photo-1609091839311-d5365f9ff1c5"},
+  {name:"Computer Keyboard",category:"Electronics",price:12000,condition:"New",image:"photo-1587829741301-dc798b83add3"},
+  {name:"Digital Camera",category:"Electronics",price:95000,condition:"Used",image:"photo-1516035069371-29a1b244cc32"},
+  {name:"Laptop Headset",category:"Electronics",price:18500,condition:"Good condition",image:"photo-1505740420928-5e560c06d30e"},
+  {name:"USB Flash Drive",category:"Electronics",price:6500,condition:"New",image:"photo-1618410320928-25228d811631"},
 
-function filterCategory(category, button) {
-  selectedCategory = category;
+  // FASHION — 10
+  {name:"Casual Sneakers",category:"Fashion",price:35000,condition:"New",image:"photo-1542291026-7eec264c27ff"},
+  {name:"Classic T-Shirt",category:"Fashion",price:9000,condition:"New",image:"photo-1521572163474-6864f9cf17ab"},
+  {name:"Denim Jacket",category:"Fashion",price:28000,condition:"Good condition",image:"photo-1543076447-215ad9ba6923"},
+  {name:"Casual Backpack",category:"Fashion",price:18000,condition:"New",image:"photo-1553062407-98eeb64c6a62"},
+  {name:"Wristwatch",category:"Fashion",price:16000,condition:"New",image:"photo-1523275335684-37898b6baf30"},
+  {name:"Running Shoes",category:"Fashion",price:32000,condition:"New",image:"photo-1460353581641-37baddab0fa2"},
+  {name:"Hoodie",category:"Fashion",price:22000,condition:"Good condition",image:"photo-1556821840-3a63f95609a7"},
+  {name:"Casual Handbag",category:"Fashion",price:19000,condition:"New",image:"photo-1584917865442-de89df76afd3"},
+  {name:"Sunglasses",category:"Fashion",price:7500,condition:"New",image:"photo-1511499767150-a48a237f0083"},
+  {name:"Baseball Cap",category:"Fashion",price:5500,condition:"New",image:"photo-1588850561407-ed78c282e89b"},
 
-  document.querySelectorAll(".category").forEach(item => {
-    item.classList.remove("active");
+  // BOOKS — 10
+  {name:"Academic Textbooks",category:"Books",price:12000,condition:"Used",image:"photo-1544947950-fa07a98d237f"},
+  {name:"Business Studies Book",category:"Books",price:8500,condition:"Good condition",image:"photo-1543002588-bfa74002ed7e"},
+  {name:"Computer Science Guide",category:"Books",price:15000,condition:"New",image:"photo-1532012197267-da84d127e765"},
+  {name:"Engineering Handbook",category:"Books",price:18000,condition:"Used",image:"photo-1512820790803-83ca734da794"},
+  {name:"Mathematics Workbook",category:"Books",price:6500,condition:"New",image:"photo-1507842217343-583bb7270b66"},
+  {name:"Novel Collection",category:"Books",price:9000,condition:"Good condition",image:"photo-1519682337058-a94d519337bc"},
+  {name:"Economics Textbook",category:"Books",price:11000,condition:"Used",image:"photo-1497633762265-9d179a990aa6"},
+  {name:"Chemistry Textbook",category:"Books",price:14000,condition:"New",image:"photo-1531058020387-3be344556be6"},
+  {name:"Biology Study Guide",category:"Books",price:9500,condition:"Good condition",image:"photo-1516979187457-637abb4f9353"},
+  {name:"Study Notes Bundle",category:"Books",price:5000,condition:"New",image:"photo-1456513080510-7bf3a84b82f8"},
+
+  // ACCESSORIES — 10
+  {name:"Wireless Headphones",category:"Accessories",price:18500,condition:"Good condition",image:"photo-1505740420928-5e560c06d30e"},
+  {name:"Phone Case",category:"Accessories",price:4500,condition:"New",image:"photo-1601593346740-925612772716"},
+  {name:"Water Bottle",category:"Accessories",price:5500,condition:"New",image:"photo-1602143407151-7111542de6e8"},
+  {name:"Laptop Sleeve",category:"Accessories",price:8500,condition:"New",image:"photo-1496181133206-80ce9b88a853"},
+  {name:"Desk Lamp",category:"Accessories",price:12000,condition:"New",image:"photo-1507473885765-e6ed057f782c"},
+  {name:"Travel Mug",category:"Accessories",price:6500,condition:"New",image:"photo-1514228742587-6b1558fcca3d"},
+  {name:"Portable Fan",category:"Accessories",price:9500,condition:"New",image:"photo-1608319992025-0a5a8c4c4d7c"},
+  {name:"Wallet",category:"Accessories",price:7000,condition:"Good condition",image:"photo-1627123424574-724758594e93"},
+  {name:"Notebook Set",category:"Accessories",price:4000,condition:"New",image:"photo-1531346878377-a5be20888e57"},
+  {name:"Reading Glasses",category:"Accessories",price:6000,condition:"New",image:"photo-1517841905240-472988babdf9"}
+];
+
+const grid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const count = document.getElementById("productCount");
+const emptyMessage = document.getElementById("emptyMessage");
+
+let activeCategory = "All";
+
+function formatPrice(price) {
+  return "₦" + price.toLocaleString("en-NG");
+}
+
+function renderProducts() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  const filtered = products.filter(product => {
+    const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+    const matchesSearch = (product.name + " " + product.category + " " + product.condition)
+      .toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
   });
 
+  grid.innerHTML = filtered.map(product => `
+    <article class="product">
+      <img
+        src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=700&q=80"
+        alt="${product.name}"
+        loading="lazy"
+        onerror="this.src='https://placehold.co/600x400/F3F8F6/143C35?text=Campus+Plug'"
+      >
+      <div class="info">
+        <span class="demo">DEMO LISTING</span>
+        <h3>${product.name}</h3>
+        <p class="condition">${product.condition} · UNIBEN</p>
+        <div class="price">${formatPrice(product.price)}</div>
+        <p class="seller">Demonstration student seller</p>
+        <a class="contact" href="#" onclick="demoContact(event)">Contact Seller</a>
+      </div>
+    </article>
+  `).join("");
+
+  count.textContent = `${filtered.length} of ${products.length} demonstration products`;
+  emptyMessage.style.display = filtered.length ? "none" : "block";
+}
+
+document.getElementById("categories").addEventListener("click", event => {
+  const button = event.target.closest("button[data-category]");
+  if (!button) return;
+
+  activeCategory = button.dataset.category;
+
+  document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
   button.classList.add("active");
-  searchProducts();
-}
 
-function searchProducts() {
-  const query = document.getElementById("searchInput").value.toLowerCase();
-  const products = document.querySelectorAll(".product");
-  let visible = 0;
+  renderProducts();
+});
 
-  products.forEach(product => {
-    const matchesText = product.innerText.toLowerCase().includes(query);
-    const matchesCategory =
-      selectedCategory === "all" ||
-      product.dataset.category === selectedCategory;
-
-    if (matchesText && matchesCategory) {
-      product.style.display = "block";
-      visible++;
-    } else {
-      product.style.display = "none";
-    }
-  });
-
-  document.getElementById("emptyMessage").style.display =
-    visible === 0 ? "block" : "none";
-}
+document.getElementById("searchButton").addEventListener("click", renderProducts);
+searchInput.addEventListener("input", renderProducts);
 
 function demoContact(event) {
   event.preventDefault();
   alert("This is a demonstration listing. Real seller contact will be connected when seller accounts are built.");
 }
-</script>
 
+renderProducts();
+</script>
 </body>
 </html>
