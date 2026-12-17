@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Campus Plug — discover products, student businesses and talent around your university.">
-<title>Campus Plug | Your Campus Marketplace</title>
+<meta name="description" content="Campbase — your campus marketplace. Discover student products, businesses and talent at UNIBEN.">
+<title>Campbase | Your Campus. Connected.</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +16,7 @@
   --emerald: #087F5B;
   --forest: #143C35;
   --lime: #B8E986;
+  --mint: #B9EBCB;
   --mist: #F3F8F6;
   --white: #FFFFFF;
   --ink: #19332C;
@@ -22,11 +24,7 @@
   --line: #E5ECE8;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
@@ -41,11 +39,7 @@ h1, h2, h3, .brand {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
+a { text-decoration: none; color: inherit; }
 button, input, select { font: inherit; }
 
 .container {
@@ -59,7 +53,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255,255,255,.92);
+  background: rgba(255,255,255,.94);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }
@@ -98,10 +92,7 @@ nav {
   gap: 12px;
 }
 
-.login {
-  font-size: 13px;
-  font-weight: 700;
-}
+.login { font-size: 13px; font-weight: 700; }
 
 .btn {
   display: inline-flex;
@@ -233,9 +224,7 @@ nav {
   animation: blink 1.8s infinite;
 }
 
-@keyframes blink {
-  50% { opacity: .3; }
-}
+@keyframes blink { 50% { opacity: .3; } }
 
 .hero h1 {
   max-width: 750px;
@@ -269,9 +258,7 @@ nav {
   background: transparent;
 }
 
-.outline-button:hover {
-  background: rgba(255,255,255,.12);
-}
+.outline-button:hover { background: rgba(255,255,255,.12); }
 
 .hero-bottom {
   display: flex;
@@ -456,9 +443,7 @@ section { padding: 82px 0; }
   transition: transform .5s;
 }
 
-.product-card:hover .product-image img {
-  transform: scale(1.06);
-}
+.product-card:hover .product-image img { transform: scale(1.06); }
 
 .product-label {
   position: absolute;
@@ -597,6 +582,36 @@ section { padding: 82px 0; }
   min-width: 180px;
 }
 
+/* SELLER BENEFITS */
+
+.seller-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.seller-benefit {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+}
+
+.seller-benefit strong {
+  display: block;
+  color: var(--forest);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.seller-benefit p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
 /* FOOTER */
 
 footer {
@@ -694,6 +709,7 @@ footer {
   .community-panel { padding: 30px 23px; flex-direction: column; align-items: start; }
   .community-actions { width: 100%; }
   .footer-top { flex-direction: column; }
+  .seller-benefits { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -712,12 +728,12 @@ footer {
 <header>
   <div class="container">
     <nav>
-      <a href="index.html" class="brand">Campus<span>Plug.</span></a>
+      <a href="index.html" class="brand">Camp<span>base.</span></a>
 
       <div class="nav-links">
         <a href="#categories">Categories</a>
         <a href="marketplace.html">Marketplace</a>
-        <a href="#features">Why Campus Plug</a>
+        <a href="#features">Why Campbase</a>
         <a href="#community">Community</a>
       </div>
 
@@ -739,28 +755,28 @@ footer {
 
       <div class="hero-label">
         <span class="live-dot"></span>
-        YOUR CAMPUS. YOUR MARKETPLACE.
+        YOUR CAMPUS. CONNECTED.
       </div>
 
       <h1>
-        Everything happening on campus, <span>in one place.</span>
+        Sell on campus. <span>Discover more.</span>
       </h1>
 
       <p class="hero-description">
-        Discover products, explore student businesses and connect
-        with talented people around your university community.
+        Campbase connects students to products, student businesses
+        and talented people around their university community.
         Your campus has more to offer.
       </p>
 
       <div class="hero-buttons">
         <a href="marketplace.html" class="btn btn-light">Explore marketplace →</a>
-        <a href="#sell" class="btn outline-button">Become a seller</a>
+        <a href="#sell" class="btn outline-button">Start selling</a>
       </div>
 
       <div class="hero-bottom">
-        <span>Student-focused discovery</span>
-        <span>Campus businesses</span>
-        <span>Talent discovery</span>
+        <span>Free to list</span>
+        <span>No commission</span>
+        <span>Share your shop on WhatsApp</span>
       </div>
 
     </div>
@@ -795,7 +811,7 @@ footer {
 
     <div class="section-top">
       <div>
-        <div class="section-tag">Explore the marketplace</div>
+        <div class="section-tag">Explore Campbase</div>
         <h2>Find what you need.</h2>
         <p>Explore different categories from your campus community.</p>
       </div>
@@ -840,7 +856,7 @@ footer {
       <div>
         <div class="section-tag">Discover something new</div>
         <h2>Campus finds.</h2>
-        <p>A preview of the products students will be able to discover.</p>
+        <p>A preview of products students can discover on Campbase.</p>
       </div>
 
       <a href="marketplace.html" class="view-link">View all products →</a>
@@ -855,7 +871,7 @@ footer {
           <img
             src="https://images.unsplash.com/photo-1505740420928-5e560c06d30b?auto=format&fit=crop&w=900&q=85"
             alt="Wireless headphones"
-            onerror="this.src='https://placehold.co/900x600/F3F8F6/143C35?text=Wireless+Headphones'">
+            onerror="this.onerror=null;this.src='https://placehold.co/900x600/F3F8F6/143C35?text=Wireless+Headphones'">
 
           <span class="product-label">ELECTRONICS</span>
         </div>
@@ -875,7 +891,7 @@ footer {
           <img
             src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
             alt="Red sneakers"
-            onerror="this.src='https://placehold.co/900x600/F3F8F6/143C35?text=Everyday+Sneakers'">
+            onerror="this.onerror=null;this.src='https://placehold.co/900x600/F3F8F6/143C35?text=Everyday+Sneakers'">
 
           <span class="product-label">FASHION</span>
         </div>
@@ -895,7 +911,7 @@ footer {
           <img
             src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85"
             alt="Books and study materials"
-            onerror="this.src='https://placehold.co/900x600/F3F8F6/143C35?text=Study+Books'">
+            onerror="this.onerror=null;this.src='https://placehold.co/900x600/F3F8F6/143C35?text=Study+Books'">
 
           <span class="product-label">BOOKS & STUDY</span>
         </div>
@@ -952,14 +968,14 @@ footer {
     <div class="community-panel">
 
       <div class="community-content">
-        <div class="section-tag">The campus community</div>
+        <div class="section-tag">Your campus. Connected.</div>
 
         <h2>Your campus has a whole world of opportunities.</h2>
 
         <p>
           Discover student businesses, share your products and connect
           with people creating great things around your university.
-          Be part of the growing Campus Plug community.
+          Be part of the growing Campbase community.
         </p>
       </div>
 
@@ -978,13 +994,30 @@ footer {
     <div class="section-top">
       <div>
         <div class="section-tag">For student entrepreneurs</div>
-        <h2>Turn your business into a campus discovery.</h2>
+        <h2>Put your business on the map.</h2>
         <p>Create your shop and introduce your products to your university community.</p>
       </div>
 
       <a href="#community" class="btn">
         Seller registration coming soon →
       </a>
+    </div>
+
+    <div class="seller-benefits">
+      <div class="seller-benefit">
+        <strong>Free to list</strong>
+        <p>Introduce your products and services without a listing fee.</p>
+      </div>
+
+      <div class="seller-benefit">
+        <strong>No commission</strong>
+        <p>Campbase does not charge a commission on your sales.</p>
+      </div>
+
+      <div class="seller-benefit">
+        <strong>Share your shop</strong>
+        <p>Make your shop easier to share with customers through WhatsApp.</p>
+      </div>
     </div>
 
   </div>
@@ -998,11 +1031,11 @@ footer {
     <div class="footer-top">
 
       <div class="footer-about">
-        <a href="index.html" class="brand">Campus<span>Plug.</span></a>
+        <a href="index.html" class="brand">Camp<span>base.</span></a>
 
         <p>
-          A campus-focused marketplace concept connecting student
-          businesses, products and talent.
+          Your campus marketplace. Discover student businesses,
+          products and talent in one connected community.
         </p>
       </div>
 
@@ -1020,15 +1053,15 @@ footer {
       </div>
 
       <div class="footer-links">
-        <h3>Project</h3>
-        <a href="#features">About Campus Plug</a>
+        <h3>Campbase</h3>
+        <a href="#features">About Campbase</a>
         <a href="#community">Get involved</a>
       </div>
 
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 Campus Plug · Working project name</span>
+      <span>© 2026 Campbase · Your Campus. Connected.</span>
       <span>UNIBEN pilot concept · Demonstration website</span>
     </div>
 
